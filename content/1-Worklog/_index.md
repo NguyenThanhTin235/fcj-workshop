@@ -23,3 +23,5 @@ The worklog records the AWS learning roadmap, studying Monday through Friday.
 **Week 7** (16/11–20/11): [Systems Manager Session Manager & Infrastructure as Code (CloudFormation, AWS CDK)](1.7-week7/)
 
 **Week 8** (23/11–27/11): [Three-Tier CloudFormation, EC2 Right-Sizing, VPC Flow Logs, IAM Cost Governance & EBS Backup](1.8-week8/)
+
+**Week 9** (30/11–04/12): [AWS Security & Access Control (IAM Permission Boundaries, Conditions, S3 VPC Endpoints, WAF & KMS)](1.9-week9/)
