@@ -25,3 +25,5 @@ The worklog records the AWS learning roadmap, studying Monday through Friday.
 **Week 8** (23/11–27/11): [Three-Tier CloudFormation, EC2 Right-Sizing, VPC Flow Logs, IAM Cost Governance & EBS Backup](1.8-week8/)
 
 **Week 9** (30/11–04/12): [AWS Security & Access Control (IAM Permission Boundaries, Conditions, S3 VPC Endpoints, WAF & KMS)](1.9-week9/)
+
+**Week 10** (07/12–11/12): [Secrets Manager, Cognito, S3 Security, AWS Backup, VPC Peering & SNS/SQS](1.10-week10/)
