@@ -25,3 +25,12 @@ Trong quá trình thực tập, em đã tham gia các sự kiện công nghệ, 
 * **Vai trò trong sự kiện:** Người tham dự
 * **Nội dung và hoạt động chính trong sự kiện:** Sự kiện gồm 6 phiên chia sẻ kỹ thuật đa dạng: lộ trình học và thi chứng chỉ AWS qua trò chơi hóa Cloud Quest; tăng tốc phát triển phần mềm bằng AI tự động hóa review Pull Request và E2E testing; trải nghiệm thực tế xây dựng Web Game Multiplayer Serverless và bài toán Cold Start; kiến trúc Lambda Web Function kết hợp CloudFront OAC tối ưu chi phí và độ trễ thay thế API Gateway; thiết kế hệ thống bất đồng bộ bền vững với Amazon SQS; và chiến lược thực chiến tham gia đóng góp cho các dự án mã nguồn mở.
 * **Kết quả đạt được:** Nắm bắt toàn diện lộ trình phát triển của một kỹ sư điện toán đám mây: từ phương pháp học tập, hiện đại hóa kiến trúc Serverless, tư duy bất đồng bộ, đến kỹ năng tận dụng AI và kinh nghiệm thực tế khi đóng góp vào cộng đồng công nghệ quốc tế.
+
+### [Event 3 - FCAJ x FPTU: Cloud Mastery](4.3-event3/)
+
+* **Tên sự kiện:** FCAJ x FPTU: Cloud Mastery
+* **Thời gian tổ chức:** 09:00 - 12:00, ngày 12/12/2026
+* **Địa điểm:** Tầng 26, Tòa nhà Bitexco Financial Tower, Số 02 Hải Triều, Phường Bến Nghé, Quận 1, TP.HCM
+* **Vai trò trong sự kiện:** Người tham dự
+* **Nội dung và hoạt động chính trong sự kiện:** Buổi workshop gồm 4 phần chính dành cho sinh viên Đại học FPT: khởi động với các câu hỏi về hạ tầng, tagging và cấp phát tài nguyên; chuyển dịch từ CloudOps truyền thống sang tự động hóa (Platform Engineering, Ephemeral Environments, phá lỗi có kiểm soát, rollback, AIOps/AgenticOps); kết nối mạng đa VPC và đa tài khoản (VPC Peering vs Transit Gateway, AWS RAM, phân tách route table, Inspection VPC); và thiết kế High Availability (RTO, RPO, SLO, Static Stability, Health Check/Auto Scaling) cùng trò chơi trắc nghiệm đồng đội.
+* **Kết quả đạt được:** Nắm vững tư duy vận hành CloudOps tự động hóa, kiến trúc kết nối mạng đa VPC/đa tài khoản ở quy mô doanh nghiệp và các nguyên lý cốt lõi để thiết kế hệ thống có tính sẵn sàng cao trên AWS.
