@@ -1,28 +1,31 @@
 ﻿---
-title: "Triển khai Observability Stack"
+title: "Thiết lập CloudWatch Dashboard, Alarms và SNS"
 weight: 3
 chapter: false
 pre: "<b>5.4.3. </b>"
 ---
 
-#### Thành phần triển khai (`infra/lib/stacks/observability-stack.ts`)
+#### 1. Tạo Amazon SNS Topic và Subscription
 
-Stack `cv-portal-dev-observability` thiết lập hệ thống giám sát tập trung và cảnh báo sự cố:
-- **Amazon CloudWatch Dashboard (`SystemDashboard`):** Tổng hợp biểu đồ metrics của API Gateway, các Lambda Functions, SQS/DLQ (`CvQueue`, `CvDlq`, `NotificationQueue`, `NotificationDlq`), Step Functions `AiStateMachine` và DynamoDB `MainTable`.
-- **Amazon CloudWatch Alarms:**
-  - `DlqMessagesAlarm` và `NotificationDlqMessagesAlarm`: Cảnh báo khi có message rơi vào DLQ.
-  - `Api5xxErrorsAlarm`: Cảnh báo lỗi 5xx từ API Gateway.
-  - `AggregateLambdaErrorsAlarm`: Cảnh báo tổng hợp lỗi từ các Lambda.
-  - `SfnExecutionsFailedAlarm`: Cảnh báo khi Step Functions thực thi thất bại.
-- **Amazon SNS (`OpsAlertTopic`):** Kênh gửi email cảnh báo tới `OPS_ALERT_EMAIL` khi Alarm kích hoạt.
-- **Amazon S3 (`AuditTrailBucket`):** Bucket lưu trữ log kiểm toán (CloudTrail).
+1. Mở **Amazon SNS Console** -> chọn **Topics** -> nhấp **Create topic**.
+2. Chọn **Standard**, đặt tên `cv-portal-dev-ops-alerts` -> nhấp **Create topic**.
+3. Chọn **Create subscription** -> Protocol: **Email** -> nhập địa chỉ email nhận cảnh báo và xác nhận qua email.
 
-#### Lệnh triển khai
+#### 2. Tạo Amazon CloudWatch Alarms
 
-```bash
-npx cdk deploy cv-portal-dev-observability --require-approval never
-```
+Mở **Amazon CloudWatch Console** -> **Alarms** -> **Create alarm** và tạo các cảnh báo trỏ tới SNS Topic `cv-portal-dev-ops-alerts`:
+- **DLQ Messages Alarm:** Theo dõi metric `ApproximateNumberOfMessagesVisible` của `CvDlq` và `NotificationDlq` (> 0).
+- **API 5xx Errors Alarm:** Theo dõi metric `5XXError` của API Gateway REST.
+- **Step Functions Failed Alarm:** Theo dõi metric `ExecutionsFailed` của `AiStateMachine`.
+- **Lambda Errors Alarm:** Theo dõi metric `Errors` của các Lambda nghiệp vụ và pipeline.
 
-#### Kiểm tra CloudWatch Dashboard
+#### 3. Tạo CloudWatch Dashboard (`SystemDashboard`)
+
+1. Chọn **Dashboards** -> nhấp **Create dashboard**, đặt tên `cv-portal-dev-system-dashboard`.
+2. Thêm các widget biểu đồ cho API Gateway, Lambda, SQS/DLQ, Step Functions và DynamoDB.
 
 ![CloudWatch System Dashboard](/images/5-workshop/aws-cloudwatch-dashboard.png)
+
+#### 4. Tạo S3 AuditTrailBucket
+
+1. Mở **Amazon S3 Console**, tạo bucket `cv-portal-dev-audit-trail-<account-id>` (bật Block all public access) để lưu trữ log kiểm toán CloudTrail.

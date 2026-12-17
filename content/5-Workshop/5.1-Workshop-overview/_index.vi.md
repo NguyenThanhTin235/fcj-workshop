@@ -9,17 +9,17 @@ pre: "<b>5.1. </b>"
 
 Hệ thống **AI CV Screening Portal** được xây dựng hoàn toàn trên các dịch vụ Serverless và Managed Services của AWS, không sử dụng máy chủ EC2 hay cụm container tự quản lý. Cách tiếp cận này giúp hệ thống tự động mở rộng theo lưu lượng thực tế, tối ưu chi phí theo mức sử dụng (pay-as-you-go) và giảm tải vận hành hạ tầng.
 
-#### Kiến trúc 5 Stack trên AWS CDK v2
+#### Kiến trúc phân lớp dịch vụ trên AWS
 
-Toàn bộ hạ tầng được tổ chức thành 5 Stack trong `infra/bin/app.ts` và triển khai theo đúng thứ tự phụ thuộc:
+Toàn bộ hạ tầng được tổ chức thành 5 lớp dịch vụ liên kết chặt chẽ với nhau:
 
-| Thứ tự | Tên Stack (dev) | Class CDK | Nhóm dịch vụ AWS chính |
-| :--- | :--- | :--- | :--- |
-| 1 | `cv-portal-dev-storage-and-queue` | `StorageAndQueueStack` | KMS, S3 Quarantine, GuardDuty Malware Protection, DynamoDB, SQS, DLQ |
-| 2 | `cv-portal-dev-auth-and-edge` | `AuthAndEdgeStack` | Cognito User Pool, 6 RBAC Groups, Lambda Triggers, WAF v2 |
-| 3 | `cv-portal-dev-ai-pipeline` | `AiPipelineStack` | EventBridge, EventBridge Pipes, Step Functions, Textract, Bedrock, WebSocket API |
-| 4 | `cv-portal-dev-compute-and-api` | `ComputeAndApiStack` | API Gateway REST, Cognito Authorizer, Lambda, SQS, CloudFront |
-| 5 | `cv-portal-dev-observability` | `ObservabilityStack` | CloudWatch Dashboard, CloudWatch Alarms, SNS, S3 AuditTrail |
+| Thứ tự | Lớp dịch vụ | Nhóm dịch vụ AWS chính |
+| :--- | :--- | :--- |
+| 1 | Lưu trữ và Hàng đợi | AWS KMS, Amazon S3 (`QuarantineBucket`), GuardDuty Malware Protection, Amazon DynamoDB (`MainTable`), Amazon SQS (`CvQueue`, `CvDlq`) |
+| 2 | Xác thực và Bảo vệ biên | Amazon Cognito (`UserPool`, 6 RBAC Groups, Lambda Triggers), AWS WAF v2 (`RegionalWebAcl`) |
+| 3 | AI Pipeline và WebSocket | Amazon EventBridge, EventBridge Pipes, AWS Step Functions (`AiStateMachine`), Amazon Textract, Amazon Bedrock, API Gateway WebSocket |
+| 4 | Compute và REST API | API Gateway REST, Cognito Authorizer, AWS Lambda, SQS (`CvAnalysisQueue`, `NotificationQueue`), Amazon CloudFront |
+| 5 | Giám sát và Hosting | Amazon CloudWatch (Dashboard, Alarms), Amazon SNS (`OpsAlertTopic`), S3 (`AuditTrailBucket`), AWS Amplify Hosting |
 
 #### Luồng xử lý CV tự động
 
@@ -43,5 +43,4 @@ graph LR
 #### Lưu ý về môi trường và chi phí
 
 - **Region mặc định:** `us-east-1` (nơi hỗ trợ đầy đủ Amazon Bedrock, Textract và GuardDuty Malware Protection).
-- **Stage:** Hỗ trợ `dev` (mặc định, `RemovalPolicy.DESTROY`) và `prod` (`RemovalPolicy.RETAIN`, bật sẵn WAF v2).
 - **Tối ưu chi phí:** Trong quá trình thực hành, luôn kiểm soát ngân sách bằng AWS Budgets và thực hiện đầy đủ bước dọn dẹp tài nguyên ở mục 5.7 sau khi hoàn thành.

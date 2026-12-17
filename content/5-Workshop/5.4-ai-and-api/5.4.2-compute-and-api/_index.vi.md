@@ -1,24 +1,28 @@
 ﻿---
-title: "Triển khai Compute và API Stack"
+title: "Thiết lập Lambda, API Gateway REST và CloudFront"
 weight: 2
 chapter: false
 pre: "<b>5.4.2. </b>"
 ---
 
-#### Thành phần triển khai (`infra/lib/stacks/compute-and-api-stack.ts`)
+#### 1. Tạo các SQS Queues phụ trợ và Lambda Functions nghiệp vụ
 
-Stack `cv-portal-dev-compute-and-api` cung cấp toàn bộ REST API cho Frontend và các hàng đợi tác vụ phụ trợ:
-- **API Gateway REST (`RestApi`) & `CognitoAuthorizer`:** Định tuyến các endpoint công khai và các endpoint yêu cầu xác thực JWT từ Cognito.
-- **AWS WAF Association (`ApiGatewayWebAclAssociation`):** Gắn `RegionalWebAcl` vào `RestApi`.
-- **Amazon CloudFront (`ApiDistribution`):** Phân phối và cache có kiểm soát cho các Public API (`PublicApiCachePolicy`).
-- **AWS Lambda Functions:** `health`, `jobs`, `companies`, `applications`, `users`, `ai-review`, `cv-assistant`, `privacy`, `dsr-anonymize`, `admin`, `accounts`, `monitoring`, `notifications`, `cv-analysis-worker`.
-- **Amazon SQS:** `CvAnalysisQueue` / `CvAnalysisDlq` (cho trợ lý cải thiện CV) và `NotificationQueue` / `NotificationDlq` (cho thông báo).
+1. Mở **Amazon SQS Console**, tạo thêm 2 cặp hàng đợi (Main + DLQ): `CvAnalysisQueue` / `CvAnalysisDlq` và `NotificationQueue` / `NotificationDlq`.
+2. Mở **AWS Lambda Console**, tạo các Lambda Functions từ `backend/functions/api/*` (`health`, `jobs`, `companies`, `applications`, `users`, `ai-review`, `cv-assistant`, `privacy`, `admin`, `monitoring`, `notifications`), `backend/functions/pipeline/dsr-anonymize` và `backend/functions/worker/notification-dispatcher`.
+3. Cấu hình biến môi trường (`MAIN_TABLE_NAME`, `QUARANTINE_BUCKET_NAME`, `CV_QUEUE_URL`, `USER_POOL_ID`, `WS_CALLBACK_URL`) và IAM Role theo nguyên tắc Least Privilege cho từng function.
 
-#### Lệnh triển khai
+#### 2. Tạo API Gateway REST và gắn WAF
 
-```bash
-npx cdk deploy cv-portal-dev-compute-and-api --require-approval never
-```
+1. Mở **Amazon API Gateway Console** -> **Create API** -> chọn **REST API**.
+2. Tại mục **Authorizers**, tạo **Cognito Authorizer** trỏ tới `cv-portal-dev-user-pool`.
+3. Tạo các Resources và Methods (`/jobs`, `/companies`, `/applications`, `/users`, `/ai-review`, `/cv-assistant`, `/privacy`, `/admin`, `/monitoring`, `/notifications`, `/health`) trỏ tới các Lambda tương ứng; bật **Cognito Authorizer** cho các route yêu cầu đăng nhập.
+4. Nhấp **Deploy API** lên stage `dev`.
+5. Mở **AWS WAF & Shield Console** -> chọn `cv-portal-dev-regional-web-acl` -> tab **Associated AWS resources** -> **Add AWS resources** -> gắn vào API Gateway stage `dev`.
+
+#### 3. Tạo Amazon CloudFront Distribution
+
+1. Mở **Amazon CloudFront Console** -> **Create distribution**.
+2. Chọn **Origin domain** là domain của API Gateway REST vừa deploy, tạo Cache Policy cho các Public API (`GET /jobs`, `GET /companies`) -> nhấp **Create distribution**.
 
 #### Kiểm tra API Gateway và Lambda trên Console
 

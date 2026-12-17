@@ -1,27 +1,41 @@
 ﻿---
-title: "Triển khai AI Pipeline và WebSocket Stack"
+title: "Thiết lập AI Pipeline và WebSocket API"
 weight: 1
 chapter: false
 pre: "<b>5.4.1. </b>"
 ---
 
-#### Thành phần triển khai (`infra/lib/stacks/ai-pipeline-stack.ts`)
+#### 1. Tạo 5 Lambda Functions cho AI Pipeline
 
-Stack `cv-portal-dev-ai-pipeline` kết nối sự kiện từ `QuarantineBucket` đến luồng xử lý AI bất đồng bộ và thông báo thời gian thực:
-- **Amazon EventBridge (`GuardDutyCleanScanRule`):** Lắng nghe sự kiện GuardDuty xác nhận file CV sạch (`NO_THREATS_FOUND`) và chuyển vào `CvQueue`.
-- **EventBridge Pipes (`CvQueueToSfnPipe`):** Nối trực tiếp `CvQueue` tới `AiStateMachine` mà không cần Lambda trung gian.
-- **AWS Step Functions (`AiStateMachine`):** Điều phối 5 bước xử lý CV:
-  1. `resolve` (`backend/functions/pipeline/resolve/index.ts`): Xác thực metadata và file trên S3.
-  2. `extract` (`backend/functions/pipeline/extract/index.ts`): Gọi **Amazon Textract** trích xuất văn bản từ CV.
-  3. `score` (`backend/functions/pipeline/score/index.ts`): Gọi **Amazon Bedrock** (`us.anthropic.claude-haiku-4-5-20251001-v1:0`) chấm điểm mức độ phù hợp với JD và validate đầu ra bằng Zod.
-  4. `persist` (`backend/functions/pipeline/persist/index.ts`): Lưu kết quả chấm điểm vào DynamoDB `MainTable`.
-  5. `send-email` (`backend/functions/pipeline/send-email/index.ts`): Gửi email thông báo qua **Amazon SES**.
-- **API Gateway WebSocket (`webSocketApi`, `webSocketStage`):** Quản lý kết nối (`connect`, `disconnect`, `notify`) để đẩy trạng thái xử lý về trình duyệt theo thời gian thực.
+Mở **AWS Lambda Console** (region `us-east-1`), tạo lần lượt 5 function Node.js 20.x từ mã nguồn `backend/functions/pipeline/`:
+1. `resolve` (`backend/functions/pipeline/resolve/index.ts`): Gắn quyền đọc S3 `QuarantineBucket` và DynamoDB `MainTable`.
+2. `extract` (`backend/functions/pipeline/extract/index.ts`): Gắn quyền gọi **Amazon Textract** (`textract:StartDocumentTextDetection`, `textract:GetDocumentTextDetection`) và đọc/ghi S3.
+3. `score` (`backend/functions/pipeline/score/index.ts`): Gắn quyền gọi **Amazon Bedrock** (`bedrock:InvokeModel` với model `us.anthropic.claude-haiku-4-5-20251001-v1:0`).
+4. `persist` (`backend/functions/pipeline/persist/index.ts`): Gắn quyền ghi vào DynamoDB `MainTable`.
+5. `send-email` (`backend/functions/pipeline/send-email/index.ts`): Gắn quyền gọi **Amazon SES** (`ses:SendEmail`).
 
-#### Lệnh triển khai
+#### 2. Tạo AWS Step Functions (`AiStateMachine`)
 
-```bash
-npx cdk deploy cv-portal-dev-ai-pipeline --require-approval never
-```
+1. Mở **AWS Step Functions Console** -> chọn **State machines** -> nhấp **Create state machine**.
+2. Chọn **Write your workflow in code** (Standard workflow), đặt tên `cv-portal-dev-ai-pipeline`.
+3. Định nghĩa luồng tuần tự gọi 5 Lambda: `ResolveAndLock` -> `CheckSkipOrRescore` -> `MarkScoring` -> `NotifyScoring` -> `BedrockScore` -> `PersistResult` -> `NotifyCompleted` -> `SendEmailNotification` -> `ScreeningCompleted`.
+4. Bật logging tới CloudWatch Log Group và nhấp **Create state machine**.
+
+#### 3. Tạo EventBridge Rule và EventBridge Pipe
+
+1. **EventBridge Rule (`GuardDutyCleanScanRule`):**
+   - Mở **Amazon EventBridge Console** -> **Rules** -> **Create rule**.
+   - Chọn Event pattern lắng nghe sự kiện `GuardDuty Malware Protection Object Scan Result` với trạng thái `NO_THREATS_FOUND` từ `QuarantineBucket`.
+   - Chọn Target là SQS queue `cv-portal-dev-cv-queue`.
+2. **EventBridge Pipe (`cv-portal-dev-cv-to-sfn-pipe`):**
+   - Chọn **Pipes** ở menu trái -> nhấp **Create pipe**.
+   - Đặt tên `cv-portal-dev-cv-to-sfn-pipe`.
+   - Chọn **Source** là SQS `cv-portal-dev-cv-queue` và **Target** là Step Functions `cv-portal-dev-ai-pipeline` -> nhấp **Create pipe**.
 
 ![Amazon EventBridge Pipe cv-portal-dev-cv-to-sfn-pipe](/images/5-workshop/aws-eventbridge-pipe.png)
+
+#### 4. Tạo API Gateway WebSocket
+
+1. Mở **Amazon API Gateway Console** -> **Create API** -> chọn **WebSocket API**.
+2. Tạo 3 Lambda functions từ `backend/functions/ws/` (`connect`, `disconnect`, `notify`) và gắn vào các route `$connect`, `$disconnect`, `notify`.
+3. Deploy API lên stage `dev` và lưu lại WebSocket URL.

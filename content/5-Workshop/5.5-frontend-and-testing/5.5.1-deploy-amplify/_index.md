@@ -16,7 +16,7 @@ The Frontend uses React 18, Vite 5, and React Router DOM 6 (`frontend/package.js
 
 1. Open **AWS Amplify Console** -> **Create new app**.
 2. Connect the GitHub repository containing the project source code and select the main branch (e.g., `main`).
-3. Amplify automatically detects `amplify.yml`. Configure environment variables (API URL, Cognito User Pool ID, App Client ID, WebSocket URL) from the CDK outputs.
+3. Amplify automatically detects `amplify.yml`. Configure environment variables (API URL, Cognito User Pool ID, App Client ID, WebSocket URL) created in Sections 5.3 and 5.4.
 4. Run the build and wait for the **Deployed** status.
 
 ![Amplify Console Deployed](/images/5-workshop/aws-amplify-console-deployed.png)
