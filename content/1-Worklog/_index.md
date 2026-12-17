@@ -27,3 +27,5 @@ The worklog records the AWS learning roadmap, studying Monday through Friday.
 **Week 9** (30/11–04/12): [AWS Security & Access Control (IAM Permission Boundaries, Conditions, S3 VPC Endpoints, WAF & KMS)](1.9-week9/)
 
 **Week 10** (07/12–11/12): [Secrets Manager, Cognito, S3 Security, AWS Backup, VPC Peering & SNS/SQS](1.10-week10/)
+
+**Week 11** (14/12–18/12): [Docker, Amazon ECS, ECS with AWS CDK & CI/CD with AWS CodePipeline](1.11-week11/)
