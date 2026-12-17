@@ -16,7 +16,7 @@ pre: " <b> 4.3. </b> "
 
 ### Event Objectives
 
-* Gain practical Cloud and DevOps/CloudOps knowledge on AWS tailored for FPT University students.
+* Gain practical Cloud and DevOps/CloudOps knowledge on AWS.
 * Explore how to operate cloud systems reliably, securely, and cost-effectively through automation (Platform Engineering, Ephemeral Environments, AIOps / AgenticOps).
 * Understand enterprise-scale multi-VPC and multi-account networking architectures using VPC Peering, Transit Gateway, AWS RAM, and Inspection VPC.
 * Learn core High Availability (HA) metrics and principles such as RTO, RPO, SLO, Static Stability, Health Checks, and Auto Scaling.

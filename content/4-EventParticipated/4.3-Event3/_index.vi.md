@@ -16,7 +16,7 @@ pre: " <b> 4.3. </b> "
 
 ### Mục đích sự kiện
 
-* Tiếp cận các kiến thức thực tế về Cloud và DevOps/CloudOps trên nền tảng AWS dành cho sinh viên Đại học FPT.
+* Tiếp cận các kiến thức thực tế về Cloud và DevOps/CloudOps trên nền tảng AWS.
 * Tìm hiểu tư duy vận hành hệ thống cloud ổn định, an toàn, tối ưu chi phí theo hướng tự động hóa (Platform Engineering, Ephemeral Environments, AIOps / AgenticOps).
 * Nắm bắt kiến trúc kết nối mạng đa VPC và đa tài khoản ở quy mô doanh nghiệp, ngân hàng với VPC Peering, Transit Gateway, AWS RAM và Inspection VPC.
 * Hiểu rõ các chỉ số và nguyên lý thiết kế hệ thống có tính sẵn sàng cao (High Availability) như RTO, RPO, SLO, Static Stability, Health Check và Auto Scaling.
