@@ -1,4 +1,4 @@
----
+﻿---
 title: "Proposal"
 date: 2026-10-05
 weight: 2
@@ -41,7 +41,7 @@ Driven by the rapid expansion of Cloud Computing, demand for high-caliber infras
 #### Implementation Scope
 
 * **MVP Scope (Core Deliverables):**
-  * **Authentication & RBAC:** User management through Amazon Cognito with 3 distinct roles (`Candidate`, `Recruiter`, `Admin`) and Company Profile support for collaborative HR workflows.
+  * **Authentication & RBAC:** User management through Amazon Cognito with 3 distinct roles (Candidate, Recruiter, Admin) and Company Profile support for collaborative HR workflows.
   * **Job Management & Applications:** Recruiters publish, edit, and close job postings; Candidates search vacancies, manage profile information, and maintain default resumes.
   * **Standardized PDF Intake:** Exclusively supports PDF format up to 5MB uploaded directly to Amazon S3 via secure Presigned URLs; duplicate submission protection and application withdrawal mechanisms; dual lifecycle tracking for recruitment status and asynchronous AI processing status.
   * **Objective AI Pipeline:** Asynchronous processing orchestrated by Amazon SQS and AWS Lambda Workers; text extraction via Amazon Textract; automatic personal identification data filtering before invoking Amazon Bedrock Claude Haiku 4.5 for rubric-based scoring into structured JSON outputs.
@@ -85,12 +85,12 @@ The solution implements a 100% Pure Serverless layered architecture, fully decou
 | **AWS WAF** | Edge Security | Protects perimeter traffic against SQL Injection, XSS, HTTP Floods, malicious bots, and request rate abuse via Global WebACLs associated with CloudFront. |
 | **Amazon CloudFront** | Global Edge CDN | Unified Edge Ingress distributing Amplify React SPA assets, routing REST API traffic, and upgrading WebSocket handshakes using TLS 1.3. |
 | **AWS Amplify Hosting** | Frontend Hosting | Hosts frontend assets with continuous integration and automated deployment pipelines connected directly to GitHub. |
-| **Amazon Cognito** | Identity Management | Manages user registration, sign-in, and Role-Based Access Control (`Candidate`, `Recruiter`, `Admin`) along with custom enterprise attributes. |
+| **Amazon Cognito** | Identity Management | Manages user registration, sign-in, and Role-Based Access Control (Candidate, Recruiter, Admin) along with custom enterprise attributes. |
 | **Amazon API Gateway** | API Gateway | **REST API** secured with Resource Policies and Cognito JWT Authorizers; **WebSocket API** delivers live scoring results back to clients, eliminating HTTP polling. |
 | **AWS Lambda** | Serverless Compute | Executes backend business logic: authorization verification, Presigned URL generation, idempotency validation, PII redaction, and JSON validation on Node.js TypeScript. |
 | **Amazon S3** | Object Storage | Quarantines uploaded PDF resumes up to 5MB, partitions storage by verification state, and provides secure direct upload capabilities via 5-minute Presigned URLs. |
 | **Amazon GuardDuty** | Threat Detection | Automatically scans uploaded resumes with Malware Protection for S3 before permitting downstream processing. |
-| **Amazon SQS** | Message Queue | Buffers bursts and isolates traffic spikes, verifying idempotency keys (`document_id`) before initiating Step Functions workflows. |
+| **Amazon SQS** | Message Queue | Buffers bursts and isolates traffic spikes, verifying idempotency keys (document_id) before initiating Step Functions workflows. |
 | **Amazon SQS Dead-Letter Queue** | Error Isolation | Quarantines unrecoverable execution failures after 3 retry attempts to preserve data and support root cause investigation. |
 | **Amazon EventBridge** | Event Routing | Filters GuardDuty malware scan outcomes and routes clean upload notifications to downstream consumers. |
 | **Amazon EventBridge Pipes** | Event Integration | Connects Amazon SQS queues directly to AWS Step Functions with automated payload filtering and transformation. |
@@ -129,7 +129,7 @@ The 9-week development roadmap spans from October 27, 2026 to December 31, 2026,
 
 ### 6. Budget & Cost Estimation (Cost Estimation)
 
-Cost forecasts were calculated independently and verified against the official **AWS Pricing Calculator** in the **`us-east-1`** region across two operational tiers:
+Cost forecasts were calculated independently and verified against the official **AWS Pricing Calculator** in the **us-east-1** region across two operational tiers:
 * **Scenario A (Demo / Workshop):** 5 job openings, **100 PDF resumes/month** (2 pages/resume average), 2,500 API requests, WAF disabled.
 * **Scenario B (Production SMB):** 50 job openings, **2,000 PDF resumes/month** (4,000 Textract pages, ~5M input / ~1.6M output tokens for Claude Haiku 4.5, 50,000 API requests), AWS WAF active.
 
@@ -169,8 +169,8 @@ Cost forecasts were calculated independently and verified against the official *
 
 | Potential Risk | Impact | Probability | Mitigation Strategy | Contingency Plan |
 | :--- | :---: | :---: | :--- | :--- |
-| **Bedrock Model Access Pending in Selected Region** | **High** | **Medium** | Verify regional model availability and submit model access requests early in Phase 0; default to `us-east-1` for comprehensive model support. | Maintain prompt templates compatible with both Anthropic Claude and Amazon Titan models. |
+| **Bedrock Model Access Pending in Selected Region** | **High** | **Medium** | Verify regional model availability and submit model access requests early in Phase 0; default to us-east-1 for comprehensive model support. | Maintain prompt templates compatible with both Anthropic Claude and Amazon Titan models. |
 | **Amazon SES Sandbox Constraints** | **Medium** | **High** | Pre-verify all test and demo recipient email addresses during Phase 1 setup. | Document sandbox prerequisites clearly within lab guides; surface console log notifications when unverified addresses are encountered. |
 | **Corrupted, Illegible, or Oversized Resumes** | **Medium** | **Medium** | Strictly enforce PDF format constraints and a 5MB maximum size limit; implement Lambda timeout and exception handlers; flag failed records with descriptive error logs. | Route unrecoverable processing failures into Dead-Letter Queues for diagnostic inspection without disrupting concurrent queue processing. |
-| **Prompt Injection Attacks via Resume Content** | **Medium** | **Low** | Design resilient prompt structures by strictly isolating resume data within XML delimiters such as `<cv_content>`; instruct models via system prompts to function strictly as objective evaluators. | Execute adversarial injection test scenarios during Phase 5 testing to reinforce system prompts against jailbreak attempts. |
+| **Prompt Injection Attacks via Resume Content** | **Medium** | **Low** | Design resilient prompt structures by strictly isolating resume data within XML delimiters such as &lt;cv_content&gt;; instruct models via system prompts to function strictly as objective evaluators. | Execute adversarial injection test scenarios during Phase 5 testing to reinforce system prompts against jailbreak attempts. |
 | **Unexpected Cloud Spending Spikes** | **Medium** | **Low** | Establish AWS Budget email alerts at $5 and $10 thresholds immediately; enforce S3 Lifecycle policies purging files after 30 to 90 days. | Maintain automated single-command teardown scripts enabling operators to decommission all active infrastructure immediately following tests. |

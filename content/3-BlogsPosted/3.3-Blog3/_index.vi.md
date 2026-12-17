@@ -1,4 +1,4 @@
----
+﻿---
 title: "Blog 3"
 date: 2026-10-05
 weight: 3
@@ -33,7 +33,7 @@ Nếu CodePipeline là thành phần điều phối thì CodeBuild chính là n�
 
 AWS CodeBuild là dịch vụ build được quản lý hoàn toàn. Dịch vụ này cung cấp môi trường tính toán để thực thi các lệnh cần thiết mà không phải tự thiết lập và duy trì máy chủ build.
 
-Một trong những thành phần quan trọng nhất khi làm việc với CodeBuild là file `buildspec.yml`. Đây là file cấu hình YAML mô tả những công việc cần thực hiện trong quá trình build.
+Một trong những thành phần quan trọng nhất khi làm việc với CodeBuild là file buildspec.yml. Đây là file cấu hình YAML mô tả những công việc cần thực hiện trong quá trình build.
 
 Buildspec thường được chia thành các phase:
 * **install:** Cài đặt runtime và các công cụ cần thiết.
@@ -49,9 +49,9 @@ Mình thấy cách tổ chức này khá trực quan vì toàn bộ quy trình b
 
 Khi developer push code lên GitHub, CodePipeline sẽ nhận biết thay đổi và bắt đầu một execution mới. Source Stage lấy phiên bản source code tương ứng, sau đó chuyển dữ liệu sang Build Stage.
 
-Tại đây, CodeBuild thực hiện các công việc được định nghĩa trong `buildspec.yml`: cài đặt dependencies, chạy kiểm thử, build Docker Image và push image lên Amazon ECR.
+Tại đây, CodeBuild thực hiện các công việc được định nghĩa trong buildspec.yml: cài đặt dependencies, chạy kiểm thử, build Docker Image và push image lên Amazon ECR.
 
-Sau khi quá trình build thành công, pipeline chuyển sang Deploy Stage để cập nhật phiên bản ứng dụng trên Amazon ECS. Với phương thức triển khai ECS tiêu chuẩn, CodePipeline có thể sử dụng file `imagedefinitions.json` để xác định container image mới cần triển khai.
+Sau khi quá trình build thành công, pipeline chuyển sang Deploy Stage để cập nhật phiên bản ứng dụng trên Amazon ECS. Với phương thức triển khai ECS tiêu chuẩn, CodePipeline có thể sử dụng file imagedefinitions.json để xác định container image mới cần triển khai.
 
 Điểm quan trọng là nếu Build Stage thất bại, pipeline sẽ không tiếp tục triển khai phiên bản đó. Điều này giúp hạn chế nguy cơ đưa những thay đổi chưa vượt qua bước kiểm thử lên môi trường chạy thực tế.
 
@@ -59,7 +59,7 @@ Sau khi quá trình build thành công, pipeline chuyển sang Deploy Stage đ�
 
 Trong quá trình tìm hiểu, mình cũng chú ý đến khái niệm Artifact vì đây là cơ chế giúp các Stage trao đổi dữ liệu với nhau.
 
-Artifact có thể hiểu là dữ liệu đầu vào hoặc đầu ra của một Action trong pipeline. Chẳng hạn, Source Stage tạo artifact chứa source code, Build Stage tiếp nhận dữ liệu này để thực hiện build, sau đó xuất ra artifact chứa file `imagedefinitions.json` cho Deploy Stage sử dụng.
+Artifact có thể hiểu là dữ liệu đầu vào hoặc đầu ra của một Action trong pipeline. Chẳng hạn, Source Stage tạo artifact chứa source code, Build Stage tiếp nhận dữ liệu này để thực hiện build, sau đó xuất ra artifact chứa file imagedefinitions.json cho Deploy Stage sử dụng.
 
 Các artifact được lưu trữ trong artifact store, thường là Amazon S3. Nhờ đó, các giai đoạn có thể hoạt động độc lập mà vẫn trao đổi dữ liệu theo một quy trình thống nhất.
 

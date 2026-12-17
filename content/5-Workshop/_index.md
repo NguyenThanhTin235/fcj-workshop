@@ -1,4 +1,4 @@
----
+﻿---
 title: "Workshop"
 weight: 5
 chapter: false
@@ -9,7 +9,7 @@ pre: "<b>5. </b>"
 
 #### Overview
 
-**AI CV Screening Portal** (`cv-portal`) is an AI-driven recruitment platform built entirely on a **Pure Serverless** architecture on AWS. The system enables candidates to upload CVs (PDF/DOCX), automatically scans for malware with **Amazon GuardDuty Malware Protection**, extracts text using **Amazon Textract**, scores job description (JD) compatibility with **Amazon Bedrock** (`us.anthropic.claude-haiku-4-5-20251001-v1:0`), stores data in **Amazon DynamoDB**, and sends real-time notifications via **WebSocket** and emails via **Amazon SES**.
+**AI CV Screening Portal** (cv-portal) is an AI-driven recruitment platform built entirely on a **Pure Serverless** architecture on AWS. The system enables candidates to upload CVs (PDF/DOCX), automatically scans for malware with **Amazon GuardDuty Malware Protection**, extracts text using **Amazon Textract**, scores job description (JD) compatibility with **Amazon Bedrock** (us.anthropic.claude-haiku-4-5-20251001-v1:0), stores data in **Amazon DynamoDB**, and sends real-time notifications via **WebSocket** and emails via **Amazon SES**.
 
 In this workshop, you will manually configure the entire infrastructure step by step directly on the **AWS Management Console**, deploy the React/Vite frontend to **AWS Amplify Hosting**, test the automated CV processing pipeline, monitor the system through **Amazon CloudWatch**, and safely clean up all resources.
 

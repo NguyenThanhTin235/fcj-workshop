@@ -1,4 +1,4 @@
----
+﻿---
 title: "Blog 3"
 date: 2026-10-05
 weight: 3
@@ -33,7 +33,7 @@ If CodePipeline acts as the coordinator, CodeBuild is the workhorse that perform
 
 AWS CodeBuild is a fully managed build service providing scalable compute environments on-demand, eliminating the need to provision, patch, and maintain dedicated build servers.
 
-A core component when working with CodeBuild is the `buildspec.yml` file. This YAML configuration file defines commands and settings executed during each build phase.
+A core component when working with CodeBuild is the buildspec.yml file. This YAML configuration file defines commands and settings executed during each build phase.
 
 A typical buildspec is structured into distinct phases:
 * **install:** Installs the required runtime environments and build dependencies.
@@ -49,9 +49,9 @@ To understand how these services cooperate, consider a standard application depl
 
 When a developer pushes commits to GitHub, CodePipeline detects the change and initiates a new execution. The Source Stage retrieves the corresponding commit revision and passes the output artifact to the Build Stage.
 
-Here, CodeBuild executes instructions defined in `buildspec.yml`: installing dependencies, running unit tests, building the Docker image, and pushing it to Amazon ECR.
+Here, CodeBuild executes instructions defined in buildspec.yml: installing dependencies, running unit tests, building the Docker image, and pushing it to Amazon ECR.
 
-Once the build phase succeeds, the pipeline progresses to the Deploy Stage to update the service on Amazon ECS. In a standard ECS deployment workflow, CodePipeline consumes an `imagedefinitions.json` artifact to determine the newly deployed container image URI.
+Once the build phase succeeds, the pipeline progresses to the Deploy Stage to update the service on Amazon ECS. In a standard ECS deployment workflow, CodePipeline consumes an imagedefinitions.json artifact to determine the newly deployed container image URI.
 
 Crucially, if the Build Stage fails, the pipeline halts immediately, preventing unverified or broken changes from ever reaching production environments.
 
@@ -59,7 +59,7 @@ Crucially, if the Build Stage fails, the pipeline halts immediately, preventing 
 
 Understanding the concept of Artifacts is essential, as they represent the data exchange mechanism between pipeline stages.
 
-An artifact is simply the input or output dataset of a pipeline Action. For instance, the Source Stage produces an artifact containing raw source code; the Build Stage receives this input, executes the build, and generates an output artifact containing `imagedefinitions.json` for consumption by the Deploy Stage.
+An artifact is simply the input or output dataset of a pipeline Action. For instance, the Source Stage produces an artifact containing raw source code; the Build Stage receives this input, executes the build, and generates an output artifact containing imagedefinitions.json for consumption by the Deploy Stage.
 
 Artifacts are securely persisted in an artifact store, typically backed by Amazon S3. This decoupling allows stages to operate independently while maintaining an integrated, reproducible pipeline.
 

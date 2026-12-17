@@ -1,4 +1,4 @@
----
+﻿---
 title: "Event 2"
 date: 2026-10-05
 weight: 2
@@ -89,7 +89,7 @@ pre: " <b> 4.2. </b> "
 * Nội dung:
   * Chia sẻ góc nhìn thực tế về mã nguồn mở: người mới bắt đầu không nhất thiết phải là chuyên gia hay phải đọc hiểu toàn bộ dự án đồ sộ.
   * Lộ trình tham gia đóng góp:
-    * Tìm kiếm các vấn đề có nhãn `good first issue`, chỉnh sửa tài liệu hoặc hỗ trợ tái hiện lỗi trên các kho mã nguồn mở quen thuộc như Kubernetes, AWS SDKs, Terraform.
+    * Tìm kiếm các vấn đề có nhãn good first issue, chỉnh sửa tài liệu hoặc hỗ trợ tái hiện lỗi trên các kho mã nguồn mở quen thuộc như Kubernetes, AWS SDKs, Terraform.
     * Kỹ năng mô tả lỗi rõ ràng, đính kèm bằng chứng kiểm thử và viết Pull Request mạch lạc.
     * Giữ thái độ giao tiếp hòa nhã, tôn trọng các maintainer của dự án.
   * Duy trì tính kiên trì khi nhận phản hồi review mã, xem các góp ý là bài học quý giá để nâng cao tiêu chuẩn lập trình và từng bước xây dựng uy tín cá nhân trong cộng đồng.

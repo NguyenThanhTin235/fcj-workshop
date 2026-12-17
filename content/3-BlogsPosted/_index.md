@@ -1,4 +1,4 @@
----
+﻿---
 title: "Blogs Posted"
 date: 2026-10-05
 weight: 3
@@ -16,4 +16,4 @@ This article explores Intelligent Document Processing (IDP) utilizing Amazon Tex
 
 ### [Blog 3 - AWS CODEBUILD COMBINED WITH CODEPIPELINE – EXPLORING HOW TO BUILD CI/CD PIPELINES ON AWS](3.3-blog3/)
 
-This article explores how to build an automated CI/CD pipeline on AWS by combining AWS CodePipeline (workflow orchestration) and AWS CodeBuild (build and test execution). It covers `buildspec.yml` configuration, artifact exchange via Amazon S3, end-to-end integration with GitHub, Amazon ECR, and Amazon ECS, alongside key best practices for IAM least-privilege permissions, secrets management, and build performance optimization.
+This article explores how to build an automated CI/CD pipeline on AWS by combining AWS CodePipeline (workflow orchestration) and AWS CodeBuild (build and test execution). It covers buildspec.yml configuration, artifact exchange via Amazon S3, end-to-end integration with GitHub, Amazon ECR, and Amazon ECS, alongside key best practices for IAM least-privilege permissions, secrets management, and build performance optimization.

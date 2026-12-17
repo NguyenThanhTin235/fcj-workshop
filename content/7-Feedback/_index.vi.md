@@ -1,4 +1,4 @@
----
+﻿---
 title: "Chia sẻ, đóng góp ý kiến"
 date: 2026-10-05
 weight: 7
@@ -31,7 +31,7 @@ Chương trình tạo điều kiện linh hoạt về thời gian để sinh vi�
 ### Một số câu hỏi khác
 
 * **Điều hài lòng nhất trong thời gian thực tập:**  
-  Được tự tay thiết kế và triển khai hoàn chỉnh một hệ thống thực tế (**Cloud Job / `cv-portal`**) theo kiến trúc Pure Serverless kết hợp AI, từ bản đề xuất (Proposal) đến tài liệu Workshop hoàn chỉnh, đồng thời được học hỏi trực tiếp từ các kỹ sư AWS và cộng đồng qua các buổi meetup.
+  Được tự tay thiết kế và triển khai hoàn chỉnh một hệ thống thực tế (**Cloud Job / cv-portal**) theo kiến trúc Pure Serverless kết hợp AI, từ bản đề xuất (Proposal) đến tài liệu Workshop hoàn chỉnh, đồng thời được học hỏi trực tiếp từ các kỹ sư AWS và cộng đồng qua các buổi meetup.
 * **Điều chương trình có thể cải thiện cho các khóa sau:**  
   Có thể bổ sung thêm một buổi review kiến trúc giữa kỳ (mid-term architecture review) theo nhóm nhỏ để các thực tập sinh nhận phản hồi sớm hơn về bảo mật, tối ưu chi phí và cách tổ chức mã nguồn trước khi hoàn thiện workshop.
 * **Nếu giới thiệu cho bạn bè, tôi có khuyên họ tham gia không? Vì sao?**  

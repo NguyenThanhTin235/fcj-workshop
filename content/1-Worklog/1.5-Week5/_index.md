@@ -1,4 +1,4 @@
----
+﻿---
 title: "Worklog Week 5"
 date: 2026-10-05
 weight: 5
@@ -24,8 +24,8 @@ pre: " <b> 1.5. </b> "
 
 | Day | Task | Start Date | End Date | Resource Link |
 | --- | --- | --- | --- | --- |
-| Mon | - Deploy CloudFront Distributions for S3 and Custom (ALB/EC2) origins across Edge Locations & Regional Edge Caches<br>- Configure Origin Access Control (OAC) with `AWS:SourceArn` S3 Bucket Policy, Cache/Origin Request Policies, Gzip/Brotli compression, and Cache Invalidations | 02/11/2026 | 02/11/2026 | <https://000094.awsfcaj.com/> |
-| Tue | - Compare CloudFront Functions vs Lambda@Edge across 4 triggers (Viewer/Origin Request & Response)<br>- Implement Lambda@Edge (Node.js/Python) for `CloudFront-Viewer-Country` geo-routing, HTTP security headers (HSTS/CSP/X-Frame-Options), URL rewrites, and JWT validation | 03/11/2026 | 03/11/2026 | <https://000130.awsfcaj.com/> |
+| Mon | - Deploy CloudFront Distributions for S3 and Custom (ALB/EC2) origins across Edge Locations & Regional Edge Caches<br>- Configure Origin Access Control (OAC) with AWS:SourceArn S3 Bucket Policy, Cache/Origin Request Policies, Gzip/Brotli compression, and Cache Invalidations | 02/11/2026 | 02/11/2026 | <https://000094.awsfcaj.com/> |
+| Tue | - Compare CloudFront Functions vs Lambda@Edge across 4 triggers (Viewer/Origin Request & Response)<br>- Implement Lambda@Edge (Node.js/Python) for CloudFront-Viewer-Country geo-routing, HTTP security headers (HSTS/CSP/X-Frame-Options), URL rewrites, and JWT validation | 03/11/2026 | 03/11/2026 | <https://000130.awsfcaj.com/> |
 | Wed | - Provision AWS WAF Web ACL on CloudFront with AWS Managed Rules (CRS, SQLi, XSS, IP Reputation) and custom rate-based / geo-blocking rules<br>- Validate rules in Count mode before enforcing Block actions and stream logs to S3 | 04/11/2026 | 04/11/2026 | <https://000026.awsfcaj.com/> |
 | Thu | - Eliminate SPOFs with a Multi-AZ VPC (Public Subnets for ALB, Private Subnets for App & DB)<br>- Deploy ALB with Health Checks, Multi-AZ Auto Scaling Group (Launch Templates, CPU Target Tracking), and RDS Multi-AZ with synchronous replication | 05/11/2026 | 05/11/2026 | <https://000101.awsfcaj.com/> |
 | Fri | - Configure Route 53 Latency, Geolocation, and Failover routing; deploy AWS Global Accelerator (2 static Anycast IPs)<br>- Compare DR strategies (Backup & Restore, Pilot Light, Warm Standby, Active/Active) by RTO/RPO, wrap up Week 5, and clean up resources | 06/11/2026 | 06/11/2026 | <https://000101.awsfcaj.com/> |

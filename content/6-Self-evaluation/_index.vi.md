@@ -1,4 +1,4 @@
----
+﻿---
 title: "Tự đánh giá"
 date: 2026-10-05
 weight: 6
@@ -8,7 +8,7 @@ pre: " <b> 6. </b> "
 
 Trong suốt thời gian thực tập tại **Công ty TNHH Amazon Web Services Việt Nam** trong chương trình **Workforce Bootcamp - First Cloud AI Journey** từ **01/10/2026** đến **01/01/2027**, tôi đã có cơ hội học hỏi, rèn luyện và áp dụng các kiến thức nền tảng về Công nghệ thông tin vào môi trường điện toán đám mây thực tế.
 
-Tôi đã trực tiếp thiết kế và triển khai dự án **Cloud Job (`cv-portal`)** — nền tảng tuyển dụng và sàng lọc CV tự động bằng AI theo kiến trúc Pure Serverless trên AWS (sử dụng AWS CDK v2, S3, SQS, Amazon GuardDuty Malware Protection, Amazon Textract, Amazon Bedrock Claude Haiku 4.5, DynamoDB, Cognito, WebSocket API, Amazon SES và AWS Amplify Hosting). Bên cạnh đó, tôi cũng thực hiện các bài viết kỹ thuật, xây dựng tài liệu workshop hướng dẫn triển khai và tham gia 3 sự kiện cộng đồng AWS tại Bitexco Financial Tower. Qua quá trình này, tôi đã cải thiện rõ rệt kỹ năng thiết kế kiến trúc Cloud, Infrastructure as Code (IaC), tích hợp Serverless và Generative AI, viết tài liệu kỹ thuật, làm việc nhóm và giải quyết sự cố.
+Tôi đã trực tiếp thiết kế và triển khai dự án **Cloud Job (cv-portal)** — nền tảng tuyển dụng và sàng lọc CV tự động bằng AI theo kiến trúc Pure Serverless trên AWS (sử dụng AWS CDK v2, S3, SQS, Amazon GuardDuty Malware Protection, Amazon Textract, Amazon Bedrock Claude Haiku 4.5, DynamoDB, Cognito, WebSocket API, Amazon SES và AWS Amplify Hosting). Bên cạnh đó, tôi cũng thực hiện các bài viết kỹ thuật, xây dựng tài liệu workshop hướng dẫn triển khai và tham gia 3 sự kiện cộng đồng AWS tại Bitexco Financial Tower. Qua quá trình này, tôi đã cải thiện rõ rệt kỹ năng thiết kế kiến trúc Cloud, Infrastructure as Code (IaC), tích hợp Serverless và Generative AI, viết tài liệu kỹ thuật, làm việc nhóm và giải quyết sự cố.
 
 Về tác phong làm việc, tôi luôn giữ thái độ nghiêm túc, chủ động hoàn thành các mốc công việc đúng tiến độ, tuân thủ quy định của chương trình và tích cực trao đổi với mentor cũng như các thành viên khác để nâng cao chất lượng sản phẩm.
 

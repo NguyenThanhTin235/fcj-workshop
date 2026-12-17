@@ -1,4 +1,4 @@
----
+﻿---
 title: "Worklog Tuần 5"
 date: 2026-10-05
 weight: 5
@@ -23,8 +23,8 @@ pre: " <b> 1.5. </b> "
 
 | Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
 | --- | --- | --- | --- | --- |
-| 2 | - Tìm hiểu CloudFront (Edge Locations, Regional Edge Caches); tạo Distribution với S3 & Custom Origin<br>- Cấu hình Origin Access Control (OAC) khóa S3 Bucket Policy (`AWS:SourceArn`), tối ưu Cache/Origin Request Policies, nén Gzip/Brotli và Cache Invalidation | 02/11/2026 | 02/11/2026 | <https://000094.awsfcaj.com/> |
-| 3 | - So sánh CloudFront Functions vs Lambda@Edge và 4 Event Triggers (Viewer/Origin Request & Response)<br>- Viết Lambda@Edge điều hướng theo `CloudFront-Viewer-Country`, chèn HTTP security headers (HSTS, CSP, X-Frame-Options), URL Rewriting và kiểm tra JWT | 03/11/2026 | 03/11/2026 | <https://000130.awsfcaj.com/> |
+| 2 | - Tìm hiểu CloudFront (Edge Locations, Regional Edge Caches); tạo Distribution với S3 & Custom Origin<br>- Cấu hình Origin Access Control (OAC) khóa S3 Bucket Policy (AWS:SourceArn), tối ưu Cache/Origin Request Policies, nén Gzip/Brotli và Cache Invalidation | 02/11/2026 | 02/11/2026 | <https://000094.awsfcaj.com/> |
+| 3 | - So sánh CloudFront Functions vs Lambda@Edge và 4 Event Triggers (Viewer/Origin Request & Response)<br>- Viết Lambda@Edge điều hướng theo CloudFront-Viewer-Country, chèn HTTP security headers (HSTS, CSP, X-Frame-Options), URL Rewriting và kiểm tra JWT | 03/11/2026 | 03/11/2026 | <https://000130.awsfcaj.com/> |
 | 4 | - Tạo AWS WAF Web ACL gắn với CloudFront: cấu hình AWS Managed Rules (CRS, SQLi, XSS, IP Reputation) và Custom Rules (Rate-based, Geo)<br>- Thử nghiệm chế độ Count trước khi chuyển Block và lưu log phân tích trên S3 | 04/11/2026 | 04/11/2026 | <https://000026.awsfcaj.com/> |
 | 5 | - Xây dựng kiến trúc Multi-AZ không SPOF: Public/Private Subnets, ALB với Health Checks, Auto Scaling Group (Launch Template, Target Tracking CPU) và RDS Multi-AZ | 05/11/2026 | 05/11/2026 | <https://000101.awsfcaj.com/> |
 | 6 | - Cấu hình Route 53 (Latency/Geolocation/Failover Routing) và AWS Global Accelerator (2 Anycast Static IP)<br>- So sánh chiến lược Disaster Recovery (Backup & Restore, Pilot Light, Warm Standby, Multi-Region Active/Active theo RTO/RPO), tổng kết tuần 5 và dọn dẹp lab | 06/11/2026 | 06/11/2026 | <https://000101.awsfcaj.com/> |

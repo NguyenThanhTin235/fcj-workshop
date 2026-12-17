@@ -1,4 +1,4 @@
----
+﻿---
 title: "Event 2"
 date: 2026-10-05
 weight: 2
@@ -89,7 +89,7 @@ pre: " <b> 4.2. </b> "
 * Summary:
   * Demystified open-source participation: newcomers do not need to be veteran experts or read entire massive codebases to start contributing.
   * Practical roadmap:
-    * Start by looking for issues tagged `good first issue`, `documentation`, or `bug-reproduce` in popular repositories like Kubernetes, AWS SDKs, or Terraform.
+    * Start by looking for issues tagged good first issue, documentation, or bug-reproduce in popular repositories like Kubernetes, AWS SDKs, or Terraform.
     * Learn how to write clear issue descriptions, provide reproducible test cases, and submit structured Pull Requests.
     * Maintain polite and constructive communication, respecting maintainers' review capacity.
   * Cultivate patience: taking rigorous code review feedback as a valuable learning opportunity to sharpen coding standards and build a credible public portfolio.

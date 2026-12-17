@@ -1,4 +1,4 @@
----
+﻿---
 title: "Các bài blogs đã đăng"
 date: 2026-10-05
 weight: 3
@@ -16,4 +16,4 @@ Bài viết phân tích giải pháp xử lý tài liệu thông minh IDP với 
 
 ### [Blog 3 - AWS CODEBUILD KẾT HỢP CODEPIPELINE – TÌM HIỂU CÁCH XÂY DỰNG CI/CD PIPELINE TRÊN AWS](3.3-blog3/)
 
-Bài viết chia sẻ cách xây dựng quy trình CI/CD tự động hóa trên AWS thông qua việc kết hợp AWS CodePipeline và AWS CodeBuild. Tìm hiểu cấu trúc file `buildspec.yml`, cơ chế trao đổi dữ liệu qua Artifacts trên Amazon S3, kịch bản tích hợp cùng GitHub, Amazon ECR và Amazon ECS, cùng các lưu ý quan trọng về phân quyền IAM, quản lý Secrets và tối ưu hóa hiệu năng build.
+Bài viết chia sẻ cách xây dựng quy trình CI/CD tự động hóa trên AWS thông qua việc kết hợp AWS CodePipeline và AWS CodeBuild. Tìm hiểu cấu trúc file buildspec.yml, cơ chế trao đổi dữ liệu qua Artifacts trên Amazon S3, kịch bản tích hợp cùng GitHub, Amazon ECR và Amazon ECS, cùng các lưu ý quan trọng về phân quyền IAM, quản lý Secrets và tối ưu hóa hiệu năng build.

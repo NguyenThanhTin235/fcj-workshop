@@ -1,4 +1,4 @@
----
+﻿---
 title: "Self-Assessment"
 date: 2026-10-05
 weight: 6
@@ -8,7 +8,7 @@ pre: " <b> 6. </b> "
 
 Throughout my internship at **Amazon Web Services Vietnam** under the **Workforce Bootcamp - First Cloud AI Journey** program from **October 1, 2026** to **January 1, 2027**, I had the opportunity to learn, practice, and apply my Information Technology foundation in a real-world cloud engineering environment.
 
-I directly designed and built **Cloud Job (`cv-portal`)** — a Pure Serverless AI CV Screening and recruitment platform on AWS (using AWS CDK v2, S3, SQS, Amazon GuardDuty Malware Protection, Amazon Textract, Amazon Bedrock Claude Haiku 4.5, DynamoDB, Cognito, WebSocket API, Amazon SES, and AWS Amplify Hosting). Alongside the core project, I authored technical blogs, wrote a step-by-step hands-on workshop, and attended three AWS community events at Bitexco Financial Tower. Through these activities, I significantly strengthened my skills in cloud architecture design, Infrastructure as Code (IaC), Serverless and Generative AI integration, technical documentation, teamwork, and troubleshooting.
+I directly designed and built **Cloud Job (cv-portal)** — a Pure Serverless AI CV Screening and recruitment platform on AWS (using AWS CDK v2, S3, SQS, Amazon GuardDuty Malware Protection, Amazon Textract, Amazon Bedrock Claude Haiku 4.5, DynamoDB, Cognito, WebSocket API, Amazon SES, and AWS Amplify Hosting). Alongside the core project, I authored technical blogs, wrote a step-by-step hands-on workshop, and attended three AWS community events at Bitexco Financial Tower. Through these activities, I significantly strengthened my skills in cloud architecture design, Infrastructure as Code (IaC), Serverless and Generative AI integration, technical documentation, teamwork, and troubleshooting.
 
 In terms of work ethic, I maintained a responsible attitude, met weekly milestones on schedule, followed program guidelines, and actively collaborated with mentors and peers to improve the quality of my deliverables.
 

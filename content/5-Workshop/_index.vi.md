@@ -1,4 +1,4 @@
----
+﻿---
 title: "Workshop"
 weight: 5
 chapter: false
@@ -9,7 +9,7 @@ pre: "<b>5. </b>"
 
 #### Tổng quan
 
-**AI CV Screening Portal** (`cv-portal`) là nền tảng tuyển dụng ứng dụng trí tuệ nhân tạo, được thiết kế hoàn toàn theo kiến trúc **Pure Serverless** trên AWS. Hệ thống cho phép ứng viên tải lên CV (PDF/DOCX), tự động quét mã độc bằng **Amazon GuardDuty Malware Protection**, trích xuất văn bản bằng **Amazon Textract**, chấm điểm mức độ phù hợp với mô tả công việc (JD) bằng **Amazon Bedrock** (model `us.anthropic.claude-haiku-4-5-20251001-v1:0`), lưu trữ dữ liệu trên **Amazon DynamoDB** và gửi thông báo thời gian thực qua **WebSocket** cùng email qua **Amazon SES**.
+**AI CV Screening Portal** (cv-portal) là nền tảng tuyển dụng ứng dụng trí tuệ nhân tạo, được thiết kế hoàn toàn theo kiến trúc **Pure Serverless** trên AWS. Hệ thống cho phép ứng viên tải lên CV (PDF/DOCX), tự động quét mã độc bằng **Amazon GuardDuty Malware Protection**, trích xuất văn bản bằng **Amazon Textract**, chấm điểm mức độ phù hợp với mô tả công việc (JD) bằng **Amazon Bedrock** (model us.anthropic.claude-haiku-4-5-20251001-v1:0), lưu trữ dữ liệu trên **Amazon DynamoDB** và gửi thông báo thời gian thực qua **WebSocket** cùng email qua **Amazon SES**.
 
 Trong bài workshop này, bạn sẽ từng bước cấu hình thủ công toàn bộ hạ tầng trực tiếp trên **AWS Management Console**, triển khai giao diện React/Vite lên **AWS Amplify Hosting**, kiểm thử luồng xử lý CV tự động, theo dõi hệ thống qua **Amazon CloudWatch** và dọn dẹp tài nguyên an toàn.
 

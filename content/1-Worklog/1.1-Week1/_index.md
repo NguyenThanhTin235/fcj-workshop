@@ -1,4 +1,4 @@
----
+﻿---
 title: "Week 1 Worklog"
 date: 2026-10-05
 weight: 1
@@ -27,7 +27,7 @@ pre: " <b> 1.1. </b> "
 | Mon | - Connect with FCAJ members and review internship rules and company regulations | 05/10/2026 | 05/10/2026 | |
 | Tue | - Create AWS Free Tier account ($200 credit strategy, 5 earning tasks, avoiding credit killers)<br>- Configure AWS Budgets (Cost & Usage Budgets) with email Billing Alerts | 06/10/2026 | 06/10/2026 | <https://000001.awsstudygroup.com/> |
 | Wed | - Compare AWS Support Plans (Basic, Developer, Business, Enterprise), open Support Cases, and inspect AWS Trusted Advisor<br>- Configure AWS IAM: create Admin Group & Admin User, attach IAM Policies, and enable MFA | 07/10/2026 | 07/10/2026 | <https://000002.awsstudygroup.com/> |
-| Thu | - Practice IAM Role & Switch Role (`OperatorUser` → Admin Role) enforcing Least Privilege<br>- Study Amazon VPC fundamentals: CIDR blocks, Public/Private Subnets, Route Tables, IGW, NAT Gateway, Security Groups (Stateful), and Network ACLs (Stateless) | 08/10/2026 | 08/10/2026 | <https://000003.awsstudygroup.com/> |
+| Thu | - Practice IAM Role & Switch Role (OperatorUser → Admin Role) enforcing Least Privilege<br>- Study Amazon VPC fundamentals: CIDR blocks, Public/Private Subnets, Route Tables, IGW, NAT Gateway, Security Groups (Stateful), and Network ACLs (Stateless) | 08/10/2026 | 08/10/2026 | <https://000003.awsstudygroup.com/> |
 | Fri | - Deploy Custom VPC (IPv4 CIDR, Public/Private Subnets, IGW, Route Table, HTTP/SSH Security Group)<br>- Review Week 1 flow (Account → Budgets → Support → IAM → VPC) and clean up lab resources | 09/10/2026 | 09/10/2026 | <https://000003.awsstudygroup.com/> |
 
 ---

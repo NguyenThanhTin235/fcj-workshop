@@ -1,4 +1,4 @@
----
+﻿---
 title: "Sharing and Feedback"
 date: 2026-10-05
 weight: 7
@@ -31,7 +31,7 @@ The program offered flexible scheduling that allowed me to balance university co
 ### Additional Reflections
 
 * **What I am most satisfied with during the internship:**  
-  Designing and delivering a complete, real-world Pure Serverless AI platform (**Cloud Job / `cv-portal`**) from initial proposal to a full hands-on workshop guide, while learning directly from AWS engineers and community speakers.
+  Designing and delivering a complete, real-world Pure Serverless AI platform (**Cloud Job / cv-portal**) from initial proposal to a full hands-on workshop guide, while learning directly from AWS engineers and community speakers.
 * **What could be improved for future cohorts:**  
   Adding a small-group mid-term architecture review session would give interns earlier feedback on security, cost optimization, and repository structure before finalizing their workshops.
 * **Would I recommend this program to friends, and why?**  

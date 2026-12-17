@@ -1,4 +1,4 @@
----
+﻿---
 title: "Bản đề xuất"
 date: 2026-10-05
 weight: 2
@@ -41,7 +41,7 @@ Trong bối cảnh bùng nổ của ngành Điện toán đám mây, nhu cầu t
 #### Phạm vi triển khai
 
 * **Phạm vi MVP (Cốt lõi):**
-  * **Xác thực & Tổ chức:** Quản lý tài khoản qua Amazon Cognito với 3 nhóm vai trò (`Candidate`, `Recruiter`, `Admin`); hỗ trợ Company Profile cho phép nhiều thành viên HR cùng làm việc chung.
+  * **Xác thực & Tổ chức:** Quản lý tài khoản qua Amazon Cognito với 3 nhóm vai trò (Candidate, Recruiter, Admin); hỗ trợ Company Profile cho phép nhiều thành viên HR cùng làm việc chung.
   * **Quản lý tuyển dụng & Ứng tuyển:** Nhà tuyển dụng đăng, chỉnh sửa, đóng tin tuyển dụng; Ứng viên tìm kiếm việc làm, quản lý hồ sơ cá nhân và CV mặc định.
   * **Tiếp nhận hồ sơ PDF chuẩn hóa:** Hỗ trợ duy nhất định dạng chuẩn PDF tối đa 5MB tải trực tiếp lên Amazon S3 qua Presigned URL an toàn; cơ chế chống nộp trùng và quyền rút đơn ứng tuyển; theo dõi song song 2 vòng đời trạng thái: trạng thái tuyển dụng và trạng thái xử lý ngầm.
   * **Pipeline AI khách quan:** Xử lý bất đồng bộ qua Amazon SQS và AWS Lambda Worker; trích xuất văn bản qua Amazon Textract; tự động loại bỏ dữ liệu định danh cá nhân trước khi gọi Amazon Bedrock Claude Haiku 4.5 chấm điểm theo Rubric 100 điểm chuẩn hóa xuất JSON có cấu trúc.
@@ -130,7 +130,7 @@ Lộ trình phát triển hệ thống kéo dài trong 9 tuần (từ 27/10/2026
 
 ### 6. Bảng dự toán ngân sách & chi phí (Cost Estimation)
 
-Dự toán chi phí được tính toán độc lập và đối chiếu kết quả chính thức từ công cụ **AWS Pricing Calculator** tại Region **`us-east-1`** trên 2 kịch bản vận hành thực tế:
+Dự toán chi phí được tính toán độc lập và đối chiếu kết quả chính thức từ công cụ **AWS Pricing Calculator** tại Region **us-east-1** trên 2 kịch bản vận hành thực tế:
 * **Kịch bản A (Demo / Workshop):** 5 tin tuyển dụng, **100 hồ sơ CV PDF/tháng** (trung bình 2 trang/CV), 2.500 requests API, tắt WAF.
 * **Kịch bản B (Doanh nghiệp vừa - Production SMB):** 50 tin tuyển dụng, **2.000 hồ sơ CV PDF/tháng** (4.000 trang Textract OCR, ~5M input / ~1.6M output tokens Claude Haiku 4.5, 50.000 requests API), bật AWS WAF bảo vệ.
 
@@ -170,8 +170,8 @@ Dự toán chi phí được tính toán độc lập và đối chiếu kết q
 
 | Rủi ro tiềm ẩn | Mức độ ảnh hưởng | Xác suất | Chiến lược giảm thiểu | Kế hoạch dự phòng |
 | :--- | :---: | :---: | :--- | :--- |
-| **Chưa được cấp quyền truy cập Model Bedrock ở Region đã chọn** | **Cao** | **Trung bình** | Kiểm tra danh mục model có sẵn và gửi yêu cầu cấp quyền ngay trong Phase 0; ưu tiên chọn region `us-east-1` có đầy đủ các model. | Chuẩn bị prompt linh hoạt tương thích với cả mô hình Anthropic Claude lẫn Amazon Titan. |
+| **Chưa được cấp quyền truy cập Model Bedrock ở Region đã chọn** | **Cao** | **Trung bình** | Kiểm tra danh mục model có sẵn và gửi yêu cầu cấp quyền ngay trong Phase 0; ưu tiên chọn region us-east-1 có đầy đủ các model. | Chuẩn bị prompt linh hoạt tương thích với cả mô hình Anthropic Claude lẫn Amazon Titan. |
 | **Hạn chế của Amazon SES Sandbox** | **Trung bình** | **Cao** | Xác thực trước các địa chỉ email dùng trong kịch bản kiểm thử và demo ngay từ Phase 1. | Ghi chú rõ điều kiện tiên quyết trong tài liệu hướng dẫn; hỗ trợ xuất thông báo ra log console nếu email chưa được xác thực. |
 | **File CV lỗi, PDF dạng ảnh scan mờ hoặc quá nhiều trang** | **Trung bình** | **Trung bình** | Giới hạn định dạng file duy nhất PDF dung lượng tối đa 5MB; cấu hình thời gian chờ và bắt lỗi ngoại lệ trong Lambda trích xuất; hiển thị trạng thái thất bại kèm nguyên nhân rõ ràng. | Đẩy các bản tin lỗi xử lý quá số lần quy định vào Dead-Letter Queue để phân tích nguyên nhân mà không làm nghẽn hệ thống. |
-| **Tấn công Prompt Injection từ nội dung CV** | **Trung bình** | **Thấp** | Thiết kế prompt chặt chẽ, cô lập hoàn toàn phần dữ liệu CV trong thẻ phân cách XML `<cv_content>`; áp dụng system prompt yêu cầu model chỉ đóng vai trò giám khảo khách quan và không thực thi mệnh lệnh bên trong CV. | Thử nghiệm các test case có chủ đích chèn lệnh phá hoại trong Phase 5 để hoàn thiện prompt phòng vệ. |
+| **Tấn công Prompt Injection từ nội dung CV** | **Trung bình** | **Thấp** | Thiết kế prompt chặt chẽ, cô lập hoàn toàn phần dữ liệu CV trong thẻ phân cách XML &lt;cv_content&gt;; áp dụng system prompt yêu cầu model chỉ đóng vai trò giám khảo khách quan và không thực thi mệnh lệnh bên trong CV. | Thử nghiệm các test case có chủ đích chèn lệnh phá hoại trong Phase 5 để hoàn thiện prompt phòng vệ. |
 | **Phát sinh chi phí đám mây ngoài ý muốn** | **Trung bình** | **Thấp** | Cấu hình AWS Budgets cảnh báo qua email ở các mốc 5 USD và 10 USD ngay từ đầu; đặt vòng đời dữ liệu S3 Lifecycle tự hủy CV sau 30–90 ngày. | Xây dựng script hủy toàn bộ tài nguyên bằng một câu lệnh để người thực hành xóa sạch hạ tầng sau khi hoàn tất kiểm thử. |
